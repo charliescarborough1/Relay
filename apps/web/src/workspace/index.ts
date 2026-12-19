@@ -1,0 +1,83 @@
+export { Workspace, type WorkspaceProps, type WorkspaceSlots } from "./Workspace.tsx";
+export { RoleFormDialog, type RoleFormValues } from "./RoleFormDialog.tsx";
+export { TaskDrawer } from "./TaskDrawer.tsx";
+export {
+  FloatingToolbar,
+  type FloatingToolbarProps,
+} from "./FloatingToolbar.tsx";
+export {
+  UsageMeterPanel,
+  UsageMeterToggle,
+  type UsageMeterPanelProps,
+  type UsageMeterToggleProps,
+} from "./UsageMeterPanel.tsx";
+export {
+  USAGE_METER_OPEN_STORAGE_KEY,
+  USAGE_METER_SCOPE_STORAGE_KEY,
+  buildProviderUsageSummaries,
+  formatCostUsd,
+  formatProviderName,
+  formatTokenCount,
+  getContextTone,
+  getModelContextLimit,
+  loadStoredBoolean,
+  loadStoredUsageScope,
+  saveStoredBoolean,
+  saveStoredUsageScope,
+  type BuildUsageOptions,
+  type ContextTone,
+  type ProviderUsageSummary,
+  type UsageOverview,
+  type UsageScope,
+} from "./usage.ts";
+export {
+  BUCKET_STORAGE_KEY,
+  RELAY_BUCKET_MIME,
+  addBucketItem,
+  appendDroppedText,
+  extractDroppedText,
+  loadBucketItems,
+  removeBucketItem,
+  saveBucketItems,
+  type BucketItem,
+} from "./bucket.ts";
+export {
+  createWorkspaceFixtureClient,
+  createWorkspaceFixtureSeed,
+  type FixtureClientOptions,
+} from "./fixtureHarness.ts";
+export {
+  PAUSED_PROJECTS_STORAGE_KEY,
+  PROJECT_ORDER_STORAGE_KEY,
+  TASK_STATUS_LABELS,
+  YOU_OWNER,
+  buildTaskTakeoverPatch,
+  canTransitionTask,
+  createRequestId,
+  deriveInitialActivity,
+  findLeadRole,
+  formatEventActivity,
+  getDraft,
+  getProviderGuidance,
+  loadStoredStringList,
+  orderProjects,
+  projectIcon,
+  reorderProjectIds,
+  roleIcon,
+  saveStoredStringList,
+  setDraft,
+  taskStateIcon,
+  toggleStringInList,
+  type ActivityEntry,
+  type Decision,
+  type DraftState,
+  type Message,
+  type NavSection,
+  type Plan,
+  type Project,
+  type ProjectTab,
+  type ProviderAvailability,
+  type ProviderGuidance,
+  type Role,
+  type Task,
+} from "./state.ts";

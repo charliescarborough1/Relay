@@ -1,0 +1,46 @@
+.relay-run-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: var(--side);
+  margin-top: 14px;
+}
+
+.relay-run-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.relay-run-meta strong {
+  color: var(--ink);
+}
+
+.relay-diff {
+  background: #15191f;
+  color: #d5dce8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  overflow: auto;
+  white-space: pre;
+  max-height: 260px;
+  margin-top: 8px;
+}
+
+.relay-artifact-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--paper);
+  margin-top: 8px;
+}
+
+.relay-gate-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}

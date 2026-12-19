@@ -1,0 +1,41 @@
+{
+  "name": "relay",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "relay": "dist/apps/server/src/bootstrap/cli.js"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.14 <25"
+  },
+  "scripts": {
+    "dev": "vite apps/web --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "tsx scripts/browser.ts",
+    "fixtures": "tsx scripts/fixtures.ts",
+    "build": "npm run typecheck && vite build apps/web && tsc -p tsconfig.server.json && node scripts/copy-migrations.mjs",
+    "start:temp": "node dist/apps/server/src/bootstrap/main.js --temporary",
+    "start:daemon": "node dist/apps/server/src/bootstrap/cli.js daemon",
+    "mcp": "node dist/apps/server/src/bootstrap/cli.js mcp",
+    "test:owner": "vitest run packages/client/client.test.ts -t",
+    "start": "node dist/apps/server/src/bootstrap/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.2",
+    "node-pty": "1.1.0",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vitest": "4.1.12"
+  }
+}

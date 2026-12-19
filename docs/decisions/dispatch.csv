@@ -1,0 +1,32 @@
+ID,Job,Worker,Depends on,Branch,Status at foundation
+R-00,Freeze the design and contracts,fullstack,,relay/00-lead,Accepted
+R-01,Rebuild the approved workspace,backend (Gemini),R-00,relay/01-ui,Ready
+R-02,Build the durable project store,son,R-00,relay/02-data,Ready
+R-03,Prove real terminal attachment on macOS,backend (Codex),R-00,relay/03-runtime,Ready
+R-04,Build fixtures and acceptance harness,gem,R-00,relay/04-qa,Ready
+R-05,Make All projects useful every day,backend (Gemini),"R-01, R-04",relay/05-ui,Blocked
+R-06,Implement the local API and access checks,son,R-02,relay/06-data,Blocked
+R-07,Discover existing projects without touching them,gem,"R-02, R-04",relay/07-runtime,Blocked
+R-08,Prepare recovery and authorization tests,gem,"R-02, R-04",relay/08-qa,Blocked
+R-G1,Ship the local project tracker,fullstack,"R-03, R-05, R-06, R-07, R-08",relay/g1-lead,Blocked
+R-09,Build the optional terminal grid,backend (Gemini Hydrogen High),R-G1,relay/09-ui,Blocked
+R-10,Protect project files during parallel work,Lead Dev (Gemini Neon),R-G1,relay/10-data,Blocked
+R-11,Run persistent interactive agent sessions,backend (Gemini Hydrogen Medium),R-G1,relay/11-runtime,Blocked
+R-12,Exercise terminal and workspace isolation,gem,R-G1,relay/12-qa,Blocked
+R-G2,Connect live panes to projects,Lead Dev (Gemini Neon),"R-09, R-10, R-11, R-12",relay/g2-lead,Blocked
+R-13,Build run controls and decisions,backend (Gemini Hydrogen High),R-G2,relay/13-ui,Blocked
+R-14,Build the job scheduler and recovery loop,Lead Dev (Gemini Neon),R-G2,relay/14-data,Blocked
+R-15,Connect the first managed provider,backend (Gemini Hydrogen Medium),R-G2,relay/15-runtime,Blocked
+R-16,Test provider lifecycle failures,gem,R-G2,relay/16-qa,Blocked
+R-G3,Ship direct assignment to a real agent,Lead Dev (Gemini Neon),"R-13, R-14, R-15, R-16",relay/g3-lead,Blocked
+R-17,Build editable plans and handoffs,backend (Gemini),R-G3,relay/17-ui,Blocked
+R-18,Implement bounded lead delegation,son,R-G3,relay/18-data,Blocked
+R-19,Add Claude Code as a managed provider,backend (Codex),R-G3,relay/19-runtime,Blocked
+R-20,Add local Ollama and project summaries,backend (Codex) after 19,R-G3,relay/20-local,Blocked
+R-21,Validate the hybrid workflow,gem,R-G3,relay/21-qa,Blocked
+R-G4,Ship the hybrid workflow,fullstack,"R-17, R-18, R-19, R-20, R-21",relay/g4-lead,Blocked
+R-22,Polish recovery and accessibility,backend (Gemini),R-G4,relay/22-ui,Blocked
+R-23,Implement backups and safe upgrades,son,R-G4,relay/23-data,Blocked
+R-24,Package the macOS service,backend (Codex),R-G4,relay/24-runtime,Blocked
+R-25,Run the release test matrix,gem,R-G4,relay/25-qa,Blocked
+R-G5,Release and onboard real projects,fullstack,"R-22, R-23, R-24, R-25",relay/g5-lead,Blocked

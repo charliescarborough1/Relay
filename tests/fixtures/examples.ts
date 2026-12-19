@@ -1,0 +1,426 @@
+import { snapshot, type Snapshot } from "@relay/contracts";
+
+const NOW = "2026-12-14T00:00:00Z";
+
+/**
+ * Reproduces the four example projects from reference/Relay.html
+ * using synthetic paths and metadata-only trust.
+ */
+export function createExampleProjectsSnapshot(): Snapshot {
+  const projects = [
+    {
+      id: "inventory-app",
+      name: "Inventory App",
+      revision: 3,
+      source: {
+        kind: "git" as const,
+        canonicalFolder: "/synthetic/examples/inventory-app",
+        repoIdentity: "git:synthetic:inventory-app",
+        available: true,
+      },
+      trust: "metadata" as const,
+      remoteAllowed: false,
+      manualNote: "Shift managers need low-stock warnings before weekend counts.",
+      evidence: ["ev-inv-1", "ev-inv-2"],
+      lastMeaningfulEvent: 3,
+    },
+    {
+      id: "sales-forecast",
+      name: "Sales Forecast",
+      revision: 1,
+      source: {
+        kind: "git" as const,
+        canonicalFolder: "/synthetic/examples/sales-forecast",
+        repoIdentity: "git:synthetic:sales-forecast",
+        available: true,
+      },
+      trust: "metadata" as const,
+      remoteAllowed: false,
+      manualNote: "",
+      evidence: [],
+      lastMeaningfulEvent: 1,
+    },
+    {
+      id: "home-remote",
+      name: "Home Remote",
+      revision: 1,
+      source: {
+        kind: "git" as const,
+        canonicalFolder: "/synthetic/examples/home-remote",
+        repoIdentity: "git:synthetic:home-remote",
+        available: true,
+      },
+      trust: "metadata" as const,
+      remoteAllowed: false,
+      manualNote: "",
+      evidence: [],
+      lastMeaningfulEvent: null,
+    },
+    {
+      id: "beat-publisher",
+      name: "Beat Publisher",
+      revision: 1,
+      source: {
+        kind: "git" as const,
+        canonicalFolder: "/synthetic/examples/beat-publisher",
+        repoIdentity: "git:synthetic:beat-publisher",
+        available: true,
+      },
+      trust: "metadata" as const,
+      remoteAllowed: false,
+      manualNote: "",
+      evidence: [],
+      lastMeaningfulEvent: 1,
+    },
+  ];
+
+  const baseCaps = {
+    approval: true,
+    interrupt: true,
+    resume: true,
+    steer: false,
+    usage: false,
+    interactive: false,
+  };
+
+  const roleTemplates = [
+    {
+      suffix: "lead",
+      name: "Project lead",
+      provider: "fake",
+      model: "fake-lead",
+      instructions: "Plan work, assign tasks and surface decisions.",
+    },
+    {
+      suffix: "engineer",
+      name: "Engineer",
+      provider: "fake",
+      model: "fake-engineer",
+      instructions: "Implement changes and run tests.",
+    },
+    {
+      suffix: "designer",
+      name: "Designer",
+      provider: "fake",
+      model: "fake-designer",
+      instructions: "Design the interface and check accessibility.",
+    },
+    {
+      suffix: "reviewer",
+      name: "Reviewer",
+      provider: "fake",
+      model: "fake-reviewer",
+      instructions: "Check the work against the project brief.",
+    },
+  ] as const;
+
+  const roles = projects.flatMap((p) =>
+    roleTemplates.map((tpl) => ({
+      id: `${p.id}-${tpl.suffix}`,
+      projectId: p.id,
+      revision: 0,
+      name: tpl.name,
+      provider: tpl.provider,
+      model: tpl.model,
+      instructions: tpl.instructions,
+      capabilities: { ...baseCaps },
+      policy: [],
+      limits: { seconds: 120, turns: 4 },
+      execution: "managed" as const,
+    })),
+  );
+
+  const tasks = [
+    {
+      id: "inv-forecast",
+      projectId: "inventory-app",
+      planId: "plan-inv-1",
+      owner: "inventory-app-engineer",
+      revision: 1,
+      title: "Forecast seven days of demand",
+      criteria: [
+        "Compare each weekday with the same day over the last four weeks",
+        "Flag products with too little history",
+      ],
+      predecessors: [],
+      scope: ["src/forecast"],
+      outputs: ["forecast-report"],
+      status: "running" as const,
+      execution: "managed" as const,
+      currentAttemptId: "attempt-inv-forecast-1",
+    },
+    {
+      id: "inv-warning",
+      projectId: "inventory-app",
+      planId: "plan-inv-1",
+      owner: "inventory-app-designer",
+      revision: 1,
+      title: "Design the low-stock warning",
+      criteria: [
+        "Place the warning beside the remaining quantity",
+      ],
+      predecessors: [],
+      scope: ["src/ui"],
+      outputs: ["warning-ui"],
+      status: "running" as const,
+      execution: "managed" as const,
+      currentAttemptId: "attempt-inv-warning-1",
+    },
+    {
+      id: "inv-verify",
+      projectId: "inventory-app",
+      planId: "plan-inv-1",
+      owner: "inventory-app-reviewer",
+      revision: 0,
+      title: "Verify alert thresholds",
+      criteria: ["Check threshold logic including missing-history cases"],
+      predecessors: ["inv-forecast"],
+      scope: ["src/forecast", "src/ui"],
+      outputs: ["review-verdict"],
+      status: "blocked" as const,
+      execution: "managed" as const,
+      currentAttemptId: null,
+    },
+    {
+      id: "inv-square",
+      projectId: "inventory-app",
+      planId: null,
+      owner: "inventory-app-engineer",
+      revision: 2,
+      title: "Map Square inventory fields",
+      criteria: ["Map item IDs, locations and stock counts"],
+      predecessors: [],
+      scope: ["src/square"],
+      outputs: ["field-mapping"],
+      status: "accepted" as const,
+      execution: "managed" as const,
+      currentAttemptId: null,
+    },
+    {
+      id: "inv-workflow",
+      projectId: "inventory-app",
+      planId: null,
+      owner: "inventory-app-lead",
+      revision: 2,
+      title: "Define the alert workflow",
+      criteria: ["Document when shift managers see warnings"],
+      predecessors: [],
+      scope: ["docs"],
+      outputs: ["workflow-spec"],
+      status: "accepted" as const,
+      execution: "manual" as const,
+      currentAttemptId: null,
+    },
+    {
+      id: "sf-compare",
+      projectId: "sales-forecast",
+      planId: null,
+      owner: "sales-forecast-engineer",
+      revision: 1,
+      title: "Compare Sunday forecasts with actuals",
+      criteria: ["Produce Sunday variance summary"],
+      predecessors: [],
+      scope: ["src/reports"],
+      outputs: ["variance-table"],
+      status: "running" as const,
+      execution: "managed" as const,
+      currentAttemptId: "attempt-sf-compare-1",
+    },
+    {
+      id: "hr-iphone",
+      projectId: "home-remote",
+      planId: null,
+      owner: "home-remote-designer",
+      revision: 0,
+      title: "Review the iPhone layout",
+      criteria: ["Verify 390x844 viewport spacing"],
+      predecessors: [],
+      scope: ["src/layout"],
+      outputs: ["layout-notes"],
+      status: "ready" as const,
+      execution: "managed" as const,
+      currentAttemptId: null,
+    },
+    {
+      id: "bp-export",
+      projectId: "beat-publisher",
+      planId: null,
+      owner: "beat-publisher-reviewer",
+      revision: 2,
+      title: "Check export dimensions",
+      criteria: ["Confirm target audio and artwork dimensions"],
+      predecessors: [],
+      scope: ["src/export"],
+      outputs: ["export-check"],
+      status: "accepted" as const,
+      execution: "managed" as const,
+      currentAttemptId: null,
+    },
+  ];
+
+  const plans = [
+    {
+      id: "plan-inv-1",
+      projectId: "inventory-app",
+      revision: 1,
+      objective:
+        "Warn shift managers when projected stock drops below three days.",
+      steps: tasks
+        .filter((t) => t.planId === "plan-inv-1")
+        .map((t) => ({
+          id: t.id,
+          owner: t.owner,
+          criteria: t.criteria,
+          predecessors: t.predecessors,
+          scope: t.scope,
+          outputs: t.outputs,
+          title: t.title,
+        })),
+      approvalFingerprint: "fp-inv-plan-1",
+      status: "running" as const,
+    },
+  ];
+
+  const runs = [
+    {
+      id: "run-inv-forecast",
+      revision: 1,
+      taskId: "inv-forecast",
+      execution: "managed" as const,
+      state: "waiting" as const,
+      attemptIds: ["attempt-inv-forecast-1"],
+      createdAt: NOW,
+    },
+    {
+      id: "run-inv-warning",
+      revision: 1,
+      taskId: "inv-warning",
+      execution: "managed" as const,
+      state: "running" as const,
+      attemptIds: ["attempt-inv-warning-1"],
+      createdAt: NOW,
+    },
+    {
+      id: "run-sf-compare",
+      revision: 1,
+      taskId: "sf-compare",
+      execution: "managed" as const,
+      state: "running" as const,
+      attemptIds: ["attempt-sf-compare-1"],
+      createdAt: NOW,
+    },
+  ];
+
+  const mkRoleVersion = (roleId: string) => {
+    const r = roles.find((item) => item.id === roleId)!;
+    return { ...r, versionId: `${roleId}-v1` };
+  };
+
+  const attempts = [
+    {
+      id: "attempt-inv-forecast-1",
+      revision: 1,
+      runId: "run-inv-forecast",
+      taskId: "inv-forecast",
+      execution: "managed" as const,
+      roleVersion: mkRoleVersion("inventory-app-engineer"),
+      providerHandle: "fake-handle-inv-1",
+      state: "waiting" as const,
+      lease: null,
+      heartbeat: NOW,
+      workspaceId: null,
+      usage: { tokens: 120, cost: 0 },
+      startedAt: NOW,
+      endedAt: null,
+      outcome: null,
+      retryOf: null,
+    },
+    {
+      id: "attempt-inv-warning-1",
+      revision: 1,
+      runId: "run-inv-warning",
+      taskId: "inv-warning",
+      execution: "managed" as const,
+      roleVersion: mkRoleVersion("inventory-app-designer"),
+      providerHandle: "fake-handle-inv-2",
+      state: "running" as const,
+      lease: null,
+      heartbeat: NOW,
+      workspaceId: null,
+      usage: { tokens: 80, cost: 0 },
+      startedAt: NOW,
+      endedAt: null,
+      outcome: null,
+      retryOf: null,
+    },
+    {
+      id: "attempt-sf-compare-1",
+      revision: 1,
+      runId: "run-sf-compare",
+      taskId: "sf-compare",
+      execution: "managed" as const,
+      roleVersion: mkRoleVersion("sales-forecast-engineer"),
+      providerHandle: "fake-handle-sf-1",
+      state: "running" as const,
+      lease: null,
+      heartbeat: NOW,
+      workspaceId: null,
+      usage: { tokens: 45, cost: 0 },
+      startedAt: NOW,
+      endedAt: null,
+      outcome: null,
+      retryOf: null,
+    },
+  ];
+
+  const decisions = [
+    {
+      id: "d-alert-threshold",
+      revision: 0,
+      projectId: "inventory-app",
+      attemptId: "attempt-inv-forecast-1",
+      actionDigest: "sha256:alert-threshold-3days",
+      scope: ["src/forecast"],
+      expiresAt: "2027-12-14T00:00:00Z",
+      response: null,
+      resolvingEvent: null,
+    },
+  ];
+
+  const messages = [
+    {
+      id: "msg-inv-1",
+      author: "inventory-app-engineer",
+      audience: "user",
+      taskId: "inv-forecast",
+      body: "I’m comparing each weekday with the same day over the last four weeks. I’ll flag products with too little history.",
+      delivery: "acknowledged" as const,
+      at: NOW,
+    },
+    {
+      id: "msg-inv-2",
+      author: "inventory-app-designer",
+      audience: "user",
+      taskId: "inv-warning",
+      body: "I’m placing the warning beside the remaining quantity so a shift manager can see it while counting.",
+      delivery: "acknowledged" as const,
+      at: NOW,
+    },
+  ];
+
+  return snapshot.parse({
+    cursor: 3,
+    projects,
+    roles,
+    plans,
+    tasks,
+    runs,
+    attempts,
+    sessions: [],
+    layouts: [],
+    decisions,
+    workspaces: [],
+    artifacts: [],
+    messages,
+  });
+}

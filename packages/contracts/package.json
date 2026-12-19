@@ -1,0 +1,10 @@
+{
+  "name": "@relay/contracts",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "exports": "./index.ts"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@relay/client",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "exports": "./index.ts",
+  "dependencies": {
+    "@relay/contracts": "0.0.0"
+  }
+}

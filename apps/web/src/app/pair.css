@@ -1,0 +1,48 @@
+.relay-pair {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--side);
+  padding: 20px;
+}
+.relay-pair section {
+  width: min(100%, 390px);
+  padding: clamp(20px, 5vw, 32px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.relay-pair :is(strong, a) {
+  color: var(--accent);
+}
+.relay-pair h1 {
+  margin: 24px 0 8px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.relay-pair p {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.relay-pair [role="alert"] {
+  color: var(--err-ink);
+}
+.relay-pair :is(input, button) {
+  display: block;
+  width: 100%;
+  margin: 8px 0 16px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.relay-pair input {
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.relay-pair button {
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}

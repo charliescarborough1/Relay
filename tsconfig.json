@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": [
+    "apps",
+    "packages",
+    "scripts",
+    "experiments",
+    "tests"
+  ],
+  "exclude": [
+    "**/dist",
+    "node_modules"
+  ]
+}

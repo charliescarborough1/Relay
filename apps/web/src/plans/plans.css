@@ -1,0 +1,131 @@
+.relay-plan-card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 15px 18px;
+  background: var(--side);
+  margin-top: 12px;
+}
+
+.relay-plan-step {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  background: var(--paper);
+  margin-top: 12px;
+}
+
+.relay-plan-deps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 6px;
+}
+
+.relay-plan-deps label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+  font-weight: 400;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.relay-plan-deps input[type="checkbox"] {
+  width: auto;
+  margin-top: 0;
+}
+
+.relay-blocked-reason {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-ink);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.relay-plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.relay-plan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 550;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-muted, var(--ink));
+}
+
+.relay-plan-pill.parallel {
+  border-color: var(--accent, #2563eb);
+  color: var(--accent, #2563eb);
+}
+
+.relay-plan-advisor {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 13px;
+}
+
+.relay-plan-advisor-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-muted, #666);
+}
+
+.relay-plan-comments {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.relay-plan-comment {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.relay-plan-comment-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.relay-plan-comment-form input {
+  flex: 1;
+  margin-top: 0;
+}
+
+.relay-plan-dispatch-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 450;
+  cursor: pointer;
+}
+
+.relay-plan-dispatch-check input[type="checkbox"] {
+  width: auto;
+  margin-top: 0;
+}
